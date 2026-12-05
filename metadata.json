@@ -1,0 +1,6 @@
+{
+  "name": "ART BY YASH",
+  "description": "Every Sketch Tells a Story — A curated dark luxury digital art exhibition and personal artist portfolio by Yash Kalvankar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

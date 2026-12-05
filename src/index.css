@@ -1,0 +1,403 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-obsidian: #060608;
+  --color-charcoal: #0e0e13;
+  --color-charcoal-elevated: #14141c;
+  --color-hairline: #23232f;
+  --color-violet-accent: #8b5cf6;
+  --color-purple-luminous: #a855f7;
+  --color-ink-primary: #f4f2f8;
+  --color-ink-secondary: #a8a3b8;
+  --color-ink-muted: #706b82;
+}
+
+@layer base {
+  html {
+    background-color: #060608;
+    color: #f4f2f8;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #060608;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* ============================================================================
+   EFFECT 1: FULL-SCREEN CINEMATIC HERO — AURORA, GLOWING ORBS & PARTICLES
+   ============================================================================ */
+
+@keyframes aurora-flow-main {
+  0%,
+  100% {
+    transform: translate3d(-4%, -2%, 0) rotate(-8deg) scale(1);
+    opacity: 0.65;
+  }
+  33% {
+    transform: translate3d(6%, 5%, 0) rotate(4deg) scale(1.14);
+    opacity: 0.92;
+  }
+  66% {
+    transform: translate3d(-2%, 7%, 0) rotate(-4deg) scale(1.04);
+    opacity: 0.74;
+  }
+}
+
+@keyframes aurora-flow-secondary {
+  0%,
+  100% {
+    transform: translate3d(4%, 2%, 0) rotate(10deg) scale(1.04);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(-7%, -6%, 0) rotate(-6deg) scale(1.18);
+    opacity: 0.88;
+  }
+}
+
+@keyframes aurora-ribbon-sweep {
+  0%,
+  100% {
+    transform: translate3d(-8%, 2%, 0) skewX(-12deg) scaleY(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(8%, -4%, 0) skewX(4deg) scaleY(1.22);
+    opacity: 0.82;
+  }
+}
+
+@keyframes hero-orb-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(48px, -36px, 0) scale(1.12);
+  }
+}
+
+@keyframes hero-orb-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-54px, 38px, 0) scale(0.92);
+  }
+}
+
+@keyframes hero-orb-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.96);
+  }
+  50% {
+    transform: translate3d(32px, 44px, 0) scale(1.15);
+  }
+}
+
+@keyframes hero-artwork-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.022);
+  }
+}
+
+@keyframes particle-float-1 {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translate3d(18px, -46px, 0);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.15;
+  }
+}
+
+@keyframes particle-float-2 {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate3d(-22px, -54px, 0);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.2;
+  }
+}
+
+@keyframes scroll-cue-pulse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate3d(0, 8px, 0);
+    opacity: 1;
+  }
+}
+
+/* ============================================================================
+   EFFECT 2: 3D FLOATING GALLERY — 6 DISTINCT FRAMES + VIOLET LIGHT SWEEP
+   ============================================================================ */
+
+@keyframes float-frame-1 {
+  0%,
+  100% {
+    transform: translate3d(0, 10px, 14px) rotateX(2.4deg) rotateY(-3.2deg) rotateZ(-0.6deg);
+  }
+  50% {
+    transform: translate3d(4px, -16px, 28px) rotateX(-2.2deg) rotateY(2.8deg) rotateZ(0.55deg);
+  }
+}
+
+@keyframes float-frame-2 {
+  0%,
+  100% {
+    transform: translate3d(-4px, -14px, 24px) rotateX(-2.2deg) rotateY(3.4deg) rotateZ(0.6deg);
+  }
+  50% {
+    transform: translate3d(5px, 14px, 12px) rotateX(2.4deg) rotateY(-2.8deg) rotateZ(-0.55deg);
+  }
+}
+
+@keyframes float-frame-3 {
+  0%,
+  100% {
+    transform: translate3d(-7px, 12px, 0px) rotateX(4.2deg) rotateY(-5deg) rotateZ(-1.4deg);
+  }
+  50% {
+    transform: translate3d(8px, -16px, 12px) rotateX(-3.6deg) rotateY(4.4deg) rotateZ(1.1deg);
+  }
+}
+
+@keyframes float-frame-4 {
+  0%,
+  100% {
+    transform: translate3d(8px, -14px, 4px) rotateX(-3.8deg) rotateY(5.2deg) rotateZ(1.2deg);
+  }
+  50% {
+    transform: translate3d(-7px, 16px, 10px) rotateX(3.5deg) rotateY(-4.6deg) rotateZ(-1.1deg);
+  }
+}
+
+@keyframes float-frame-5 {
+  0%,
+  100% {
+    transform: translate3d(-6px, -12px, 2px) rotateX(3.5deg) rotateY(4.8deg) rotateZ(-1.1deg);
+  }
+  50% {
+    transform: translate3d(7px, 15px, 12px) rotateX(-3.8deg) rotateY(-4.2deg) rotateZ(1.2deg);
+  }
+}
+
+@keyframes float-frame-6 {
+  0%,
+  100% {
+    transform: translate3d(7px, 14px, 4px) rotateX(-4.2deg) rotateY(-4.6deg) rotateZ(1.3deg);
+  }
+  50% {
+    transform: translate3d(-8px, -15px, 14px) rotateX(3.8deg) rotateY(4.8deg) rotateZ(-1.2deg);
+  }
+}
+
+@keyframes violet-light-sweep {
+  0% {
+    transform: translate3d(-135%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  55% {
+    transform: translate3d(145%, 0, 0) skewX(-20deg);
+    opacity: 0.85;
+  }
+  65%,
+  100% {
+    transform: translate3d(145%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes violet-aura-pulse {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.68;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.animate-aurora-main {
+  animation: aurora-flow-main 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-aurora-secondary {
+  animation: aurora-flow-secondary 17s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-aurora-ribbon {
+  animation: aurora-ribbon-sweep 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-hero-orb-a {
+  animation: hero-orb-a 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-hero-orb-b {
+  animation: hero-orb-b 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-hero-orb-c {
+  animation: hero-orb-c 12.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-hero-breathe {
+  animation: hero-artwork-breathe 8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-particle-1 {
+  animation: particle-float-1 7.5s ease-in-out 0s infinite;
+  will-change: transform, opacity;
+}
+
+.animate-particle-2 {
+  animation: particle-float-2 9.2s ease-in-out 1.4s infinite;
+  will-change: transform, opacity;
+}
+
+.animate-particle-3 {
+  animation: particle-float-1 11s ease-in-out 3.1s infinite;
+  will-change: transform, opacity;
+}
+
+.animate-scroll-cue {
+  animation: scroll-cue-pulse 2.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-float-frame-1 {
+  animation: float-frame-1 6.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-frame-2 {
+  animation: float-frame-2 7.4s ease-in-out 0.5s infinite;
+  will-change: transform;
+}
+
+.animate-float-frame-3 {
+  animation: float-frame-3 5.8s ease-in-out 0.2s infinite;
+  will-change: transform;
+}
+
+.animate-float-frame-4 {
+  animation: float-frame-4 8.2s ease-in-out 0.9s infinite;
+  will-change: transform;
+}
+
+.animate-float-frame-5 {
+  animation: float-frame-5 6.9s ease-in-out 0.7s infinite;
+  will-change: transform;
+}
+
+.animate-float-frame-6 {
+  animation: float-frame-6 7.9s ease-in-out 1.3s infinite;
+  will-change: transform;
+}
+
+.animate-light-sweep {
+  animation: violet-light-sweep 5.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-light-sweep-delayed {
+  animation: violet-light-sweep 6.6s cubic-bezier(0.22, 1, 0.36, 1) 2.4s infinite;
+  will-change: transform, opacity;
+}
+
+.animate-violet-aura {
+  animation: violet-aura-pulse 4.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-aurora-main,
+  .animate-aurora-secondary,
+  .animate-aurora-ribbon,
+  .animate-hero-orb-a,
+  .animate-hero-orb-b,
+  .animate-hero-orb-c,
+  .animate-hero-breathe,
+  .animate-particle-1,
+  .animate-particle-2,
+  .animate-particle-3,
+  .animate-scroll-cue,
+  .animate-float-frame-1,
+  .animate-float-frame-2,
+  .animate-float-frame-3,
+  .animate-float-frame-4,
+  .animate-float-frame-5,
+  .animate-float-frame-6,
+  .animate-light-sweep,
+  .animate-light-sweep-delayed,
+  .animate-violet-aura {
+    animation: none !important;
+  }
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #060608;
+}
+::-webkit-scrollbar-thumb {
+  background: #23232f;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7c3aed;
+}
